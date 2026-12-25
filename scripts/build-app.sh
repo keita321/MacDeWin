@@ -18,7 +18,11 @@ export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${ROOT_DIR}=. --remap-path-
 
 mkdir -p "$DIST_DIR"
 rm -rf "$APP_DIR"
-mkdir -p "$APP_DIR/Contents/MacOS"
+mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
+
+if [[ -f "$ROOT_DIR/assets/AppIcon.icns" ]]; then
+    cp "$ROOT_DIR/assets/AppIcon.icns" "$APP_DIR/Contents/Resources/AppIcon.icns"
+fi
 
 if [[ "${UNIVERSAL:-0}" == "1" ]]; then
     echo "Building Universal Binary (arm64 + x86_64)..."
@@ -45,6 +49,8 @@ cat > "$APP_DIR/Contents/Info.plist" << EOF
     <string>ja</string>
     <key>CFBundleExecutable</key>
     <string>MacDeWin</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>org.macdewin.app</string>
     <key>CFBundleInfoDictionaryVersion</key>
