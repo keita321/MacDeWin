@@ -1,0 +1,18 @@
+[package]
+name = "macdewin"
+version = "1.0.0"
+edition = "2024"
+description = "MacDeWin — Ultra-lightweight Windows JIS keyboard experience on macOS (~2.6 MB RAM, 4.6 ns latency, zero dependencies)"
+license = "MIT"
+repository = "https://github.com/keita321/MacDeWin"
+keywords = ["macos", "keyboard", "jis", "windows", "ime"]
+categories = ["os::macos-apis", "command-line-utilities"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
